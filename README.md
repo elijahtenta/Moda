@@ -1,3 +1,5 @@
+<p align="center"><img src="brand/logo.png" alt="Early Trend Scanner logo" width="160"></p>
+
 # Early Trend Scanner
 
 A dashboard that flags trends **before** they go viral by scoring
