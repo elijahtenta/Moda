@@ -1,0 +1,16 @@
+# scan snapshots kept on this computer
+.scan-data/
+node_modules/
+
+# dependencies, build output, secrets and local settings
+.expo/
+dist/
+web-build/
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+*.log
+.vscode/
+expo-env.d.ts

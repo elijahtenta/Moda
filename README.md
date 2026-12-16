@@ -1,6 +1,6 @@
-<p align="center"><img src="brand/logo.png" alt="Early Trend Scanner logo" width="160"></p>
+<p align="center"><img src="brand/logo.png" alt="Moda logo" width="160"></p>
 
-# Early Trend Scanner
+# Moda
 
 A dashboard that flags trends **before** they go viral by scoring
 growth *velocity* (how fast engagement is accelerating) instead of
