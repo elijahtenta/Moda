@@ -2,79 +2,53 @@
 
 # Moda
 
-A dashboard that flags trends **before** they go viral by scoring
-growth *velocity* (how fast engagement is accelerating) instead of
-raw view counts. High view counts mean a trend already peaked;
-steep, early acceleration is what's worth catching.
+A TikTok trend scanner. Paste a link to a TikTok video and Moda reads its real public numbers,
+looks at the sound it uses, and says whether that sound is trending, on the way up, or neither.
 
-Built with React + Vite. Ships with realistic sample data so it
-runs out of the box — swap in a real data source when you're ready.
+"Moda" is Italian for what is in style.
 
-## Demo
+This repository holds two things:
 
-Sample trends are scored 0–100 and bucketed into:
+- **The phone app**, in `mobile/`: the current version, built with Expo. It works on real data.
+- **The original web dashboard**, at the top level: an earlier page that scores trends by how
+  fast they are growing. It runs on built-in sample data.
 
-| Score | Status | Meaning |
-|---|---|---|
-| 80+ | 🟢 Early signal | Just starting to accelerate |
-| 55–79 | 🟡 Rising fast | Gaining momentum |
-| < 55 | 🔴 Near viral | Already big, likely past the "get ahead of it" window |
+## The phone app
 
-## Features
+- Reads a video's plays, likes, comments, shares and saves, its sound and its hashtags from
+  TikTok's public pages, at the moment of the scan.
+- Reads how many videos use the sound and which are its most-played, and a hashtag's totals.
+- Gives a call on the sound, with the evidence beside it. The call is labelled an estimate.
+- Keeps each scan, so scanning the same sound again later shows real growth per day.
+- Suggests how to push a video further, based on that video's own numbers. This is guidance,
+  not a guarantee.
+- "Latest trends" shows the sounds and hashtags from your own scans, ranked by measured growth.
+  TikTok's own trend lists cannot be read without a TikTok login, and the app says so.
 
-- Filter by category (sounds, hashtags, formats, products)
-- Filter by minimum velocity score
-- Sparkline growth trend per item
-- Summary metrics: tracked signals, early alerts, currently showing
-
-## Getting started
+Nothing in the app is sample data. The scanning runs on the computer that serves the app.
 
 ```bash
-git clone <your-repo-url>
-cd trend-scanner-app
+cd mobile
 npm install
-npm run dev
+npx expo start
+npm test          # tests on saved copies of real pages, no network
 ```
 
-Open the local URL Vite prints (usually http://localhost:5173).
+Then open it in Expo Go. `mobile/README.md` lists every number and where it comes from.
 
-### Build for production
+TikTok's terms restrict automated reading of its pages. This is a personal tool.
+
+## The web dashboard
+
+A React + Vite page (`App.jsx`, `TrendScanner.jsx`) that scores trends from 0 to 100 by growth
+velocity and sorts them into early signal, rising fast and near viral, with filters by category
+and score. Its data is the sample list in `TrendScanner.jsx`.
 
 ```bash
-npm run build
-npm run preview
-```
-
-## Connecting real data
-
-This currently runs on mock data in `src/TrendScanner.jsx`
-(`SAMPLE_TRENDS`). To go live:
-
-1. Pick a data source — TikTok's own trend/velocity data isn't
-   openly available (their Research API is academic/nonprofit-gated,
-   and the Commercial Content API is partner-only), so most people
-   use a third-party social-listening tool (e.g. Exploding Topics,
-   Pentos) or their own scraper/CSV exports.
-2. Shape your data to match the sample objects:
-   ```js
-   { name, category, score, growth: [...], views, firstSeen }
-   ```
-3. Pass it in as a prop: `<TrendScanner trends={yourData} />`
-   in `src/App.jsx`, or fetch it inside the component.
-
-## Project structure
-
-```
-trend-scanner-app/
-├── index.html          # Vite HTML entry
-├── package.json
-├── vite.config.js
-└── src/
-    ├── main.jsx         # React entry point
-    ├── App.jsx          # Top-level app
-    └── TrendScanner.jsx # Dashboard component + scoring logic
+npm install
+npm run dev       # then open the address Vite prints
 ```
 
 ## License
 
-MIT — do whatever you want with it.
+MIT
